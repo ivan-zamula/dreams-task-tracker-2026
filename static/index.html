@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Командный трекер</title>
+  <link rel="stylesheet" href="/static/style.css">
+  <script type="module" src="/static/board.js"></script>
+</head>
+<body>
+  <header>
+    <a class="brand" href="/">Командный трекер</a>
+    <nav id="navigation" aria-label="Разделы" hidden>
+      <a href="#board">Доска</a>
+      <a href="#archive">Архив</a>
+      <a href="#users" id="users-link" hidden>Пользователи</a>
+    </nav>
+    <div id="account" hidden><span id="identity"></span><button id="logout" class="secondary">Выйти</button></div>
+  </header>
+  <main>
+    <p id="page-error" class="error" role="alert"></p>
+    <section id="login-view" class="login panel" hidden>
+      <h1>Вход в команду</h1>
+      <form id="login-form">
+        <label>Логин<input name="login" required maxlength="50" autocomplete="username"></label>
+        <label>Пароль<input name="password" type="password" required maxlength="128" autocomplete="current-password"></label>
+        <p class="error" role="alert"></p>
+        <button>Войти</button>
+      </form>
+    </section>
+    <section id="workspace" hidden>
+      <div class="section-header"><h1 id="page-title"></h1><button id="new-task">Новая задача</button></div>
+      <div id="content"></div>
+    </section>
+  </main>
+
+  <dialog id="task-dialog" aria-labelledby="task-heading">
+    <div class="section-header"><h2 id="task-heading"></h2><button id="close-task" class="secondary" aria-label="Закрыть карточку">Закрыть</button></div>
+    <form id="task-form">
+      <fieldset id="task-fields">
+        <label>Название<input name="title" required maxlength="160"></label>
+        <label>Описание<textarea name="description" rows="3" maxlength="4000"></textarea></label>
+        <div class="field-row">
+          <label>Исполнитель<select name="assignee_id" required></select></label>
+          <label>Срок<input type="date" name="due_date" required></label>
+        </div>
+      </fieldset>
+      <p class="error" role="alert"></p>
+      <button id="save-task">Сохранить</button>
+    </form>
+    <section id="comments-section" hidden>
+      <h3>Комментарии</h3>
+      <div id="comments"></div>
+      <form id="comment-form">
+        <label>Новый комментарий<textarea name="text" required maxlength="4000" rows="2"></textarea></label>
+        <p class="error" role="alert"></p>
+        <button class="secondary">Добавить комментарий</button>
+      </form>
+    </section>
+  </dialog>
+
+  <template id="users-view">
+    <div class="users-layout">
+      <section class="panel"><h2>Участники команды</h2><ul class="users-list"></ul></section>
+      <section class="panel">
+        <h2>Добавить пользователя</h2>
+        <form>
+          <label>Логин<input name="login" required maxlength="50" autocomplete="off"></label>
+          <label>Пароль<input name="password" type="password" required minlength="8" maxlength="128" autocomplete="new-password"></label>
+          <label>Роль<select name="role"><option value="member">Участник</option><option value="admin">Администратор</option></select></label>
+          <p class="error" role="alert"></p>
+          <button>Создать пользователя</button>
+        </form>
+      </section>
+    </div>
+  </template>
+</body>
+</html>
